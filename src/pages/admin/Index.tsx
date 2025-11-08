@@ -10,6 +10,8 @@ import Users from "./Users";
 import Pages from "./Pages";
 import Payments from "./Payments";
 import Packages from "./Packages";
+import Reports from "./Reports";
+import Logs from "./Logs";
 
 const AdminIndex = () => {
   const { isAdmin, loading } = useAuth();
