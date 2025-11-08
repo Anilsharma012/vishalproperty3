@@ -300,7 +300,7 @@ class ApiClient {
   }
 
   async getAdminPackages() {
-    return this.request('/packages/admin/list');
+    return this.request('/packages/admin/all');
   }
 }
 
