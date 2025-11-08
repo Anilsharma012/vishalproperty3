@@ -63,46 +63,19 @@ const Packages = () => {
   });
 
   useEffect(() => {
-    // TODO: Load packages from API
-    // For now, load some demo packages
-    loadDemoPackages();
+    fetchPackages();
   }, []);
 
-  const loadDemoPackages = () => {
-    const demoPackages: Package[] = [
-      {
-        _id: "1",
-        name: "Free",
-        price: 0,
-        durationDays: 30,
-        features: ["1 Property Listing", "Basic Details", "Email Support"],
-        isPremium: false,
-        isActive: true,
-        createdAt: new Date().toISOString(),
-      },
-      {
-        _id: "2",
-        name: "Standard",
-        price: 5000,
-        durationDays: 90,
-        features: ["5 Property Listings", "Premium Photos", "Featured Listing", "Phone Support"],
-        isPremium: false,
-        isActive: true,
-        createdAt: new Date().toISOString(),
-      },
-      {
-        _id: "3",
-        name: "Premium",
-        price: 15000,
-        durationDays: 180,
-        features: ["Unlimited Listings", "4K Videos", "Top Placement", "Priority Support", "Lead Notifications"],
-        isPremium: true,
-        isActive: true,
-        createdAt: new Date().toISOString(),
-      },
-    ];
-    setPackages(demoPackages);
-    setLoading(false);
+  const fetchPackages = async () => {
+    setLoading(true);
+    try {
+      const response = await api.getAdminPackages();
+      setPackages(response.data || []);
+    } catch (error: any) {
+      toast.error(error.message || "Failed to fetch packages");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
