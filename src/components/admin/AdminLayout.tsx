@@ -15,6 +15,9 @@ import {
   CreditCard,
   Package,
   MessageSquare,
+  CheckCircle2,
+  BarChart3,
+  Activity,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
