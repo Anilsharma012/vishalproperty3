@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { MessageSquare, Phone, Mail, Plus, Eye, Edit2, Calendar } from "lucide-react";
+import { useState, useEffect } from "react";
+import { MessageSquare, Phone, Mail, Plus, Eye, Edit2, Calendar, Trash2 } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,8 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { sampleLeads, sampleAgents } from "@/data/sampleData";
+import { api } from "@/services/api";
+import { toast } from "sonner";
 
 const Leads = () => {
   const [leads, setLeads] = useState(sampleLeads);
