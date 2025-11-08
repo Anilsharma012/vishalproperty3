@@ -29,6 +29,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { api } from "@/services/api";
 import { toast } from "sonner";
 
 interface Transaction {
