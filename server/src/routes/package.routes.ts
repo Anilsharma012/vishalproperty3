@@ -118,7 +118,7 @@ router.delete('/:id', protect, requireAdmin, async (req: AuthRequest, res) => {
 });
 
 // Admin: Get all packages (including inactive)
-router.get('/admin/list', protect, requireAdmin, async (req: AuthRequest, res) => {
+router.get('/admin/all', protect, requireAdmin, async (req: AuthRequest, res) => {
   const packages = await Package.find()
     .sort({ displayOrder: 1, price: 1 });
 
