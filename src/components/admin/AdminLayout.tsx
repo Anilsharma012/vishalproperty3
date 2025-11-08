@@ -11,6 +11,10 @@ import {
   Bell,
   Search,
   ChevronDown,
+  FileText,
+  CreditCard,
+  Package,
+  MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
