@@ -34,15 +34,63 @@ import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/services/api";
 import { toast } from "sonner";
 
+interface Enquiry {
+  _id: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  propertyId?: { _id: string; title: string; slug: string };
+  status: "new" | "reviewed" | "closed";
+  createdAt: string;
+}
+
 const Leads = () => {
-  const [leads, setLeads] = useState(sampleLeads);
-  const [filterSource, setFilterSource] = useState("all");
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filterStatus, setFilterStatus] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
-  const [viewMode, setViewMode] = useState("table");
-  const [selectedLead, setSelectedLead] = useState<any>(null);
+  const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
   const [openDetail, setOpenDetail] = useState(false);
 
-  const statuses = ["new", "contacted", "qualified", "site-visit", "offer", "won", "lost"];
+  useEffect(() => {
+    fetchEnquiries();
+  }, []);
+
+  const fetchEnquiries = async () => {
+    setLoading(true);
+    try {
+      const response = await api.getEnquiries();
+      setEnquiries(response.data || []);
+    } catch (error: any) {
+      toast.error(error.message || "Failed to fetch enquiries");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleStatusChange = async (enquiryId: string, newStatus: "new" | "reviewed" | "closed") => {
+    try {
+      await api.updateEnquiryStatus(enquiryId, newStatus);
+      toast.success("Enquiry status updated successfully");
+      fetchEnquiries();
+    } catch (error: any) {
+      toast.error(error.message || "Failed to update enquiry");
+    }
+  };
+
+  const handleDeleteEnquiry = async (enquiryId: string) => {
+    if (!confirm("Are you sure you want to delete this enquiry?")) {
+      return;
+    }
+    try {
+      await api.deleteEnquiry(enquiryId);
+      toast.success("Enquiry deleted successfully");
+      fetchEnquiries();
+    } catch (error: any) {
+      toast.error(error.message || "Failed to delete enquiry");
+    }
+  };
 
   const filteredLeads = leads.filter(lead => {
     const matchSource = filterSource === "all" || lead.source === filterSource;
