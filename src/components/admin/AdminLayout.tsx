@@ -38,11 +38,14 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   const menuItems = [
     { label: "Dashboard", path: "/admin", icon: LayoutDashboard },
     { label: "Properties", path: "/admin/properties", icon: Building2 },
+    { label: "Review Queue", path: "/admin/property-review", icon: CheckCircle2 },
     { label: "Enquiries", path: "/admin/leads", icon: MessageSquare },
     { label: "Users", path: "/admin/users", icon: Users },
     { label: "Pages", path: "/admin/pages", icon: FileText },
     { label: "Payments", path: "/admin/payments", icon: CreditCard },
     { label: "Packages", path: "/admin/packages", icon: Package },
+    { label: "Reports", path: "/admin/reports", icon: BarChart3 },
+    { label: "Logs", path: "/admin/logs", icon: Activity },
     { label: "Settings", path: "/admin/settings", icon: Settings },
   ];
 
