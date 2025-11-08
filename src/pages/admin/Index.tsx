@@ -38,6 +38,8 @@ const AdminIndex = () => {
           <Route path="pages" element={<Pages />} />
           <Route path="payments" element={<Payments />} />
           <Route path="packages" element={<Packages />} />
+          <Route path="reports" element={<Reports />} />
+          <Route path="logs" element={<Logs />} />
           <Route path="settings" element={<Settings />} />
         </>
       ) : (
