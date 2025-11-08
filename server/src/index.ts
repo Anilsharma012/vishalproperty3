@@ -9,6 +9,8 @@ import propertyRoutes from './routes/property.routes';
 import enquiryRoutes from './routes/enquiry.routes';
 import userRoutes from './routes/user.routes';
 import pageRoutes from './routes/page.routes';
+import transactionRoutes from './routes/transaction.routes';
+import packageRoutes from './routes/package.routes';
 
 dotenv.config();
 
