@@ -234,6 +234,74 @@ class ApiClient {
   async getAdminPages() {
     return this.request('/pages/admin/list');
   }
+
+  // -------------------- Transactions --------------------
+
+  async createTransaction(data: any) {
+    return this.request('/transactions', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async getTransactions(status?: string) {
+    const query = status ? `?status=${encodeURIComponent(status)}` : '';
+    return this.request(`/transactions${query}`);
+  }
+
+  async getTransaction(id: string) {
+    return this.request(`/transactions/${id}`);
+  }
+
+  async updateTransactionStatus(id: string, status: string) {
+    return this.request(`/transactions/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  }
+
+  async updateTransactionNotes(id: string, notes: string) {
+    return this.request(`/transactions/${id}/notes`, {
+      method: 'PATCH',
+      body: JSON.stringify({ notes }),
+    });
+  }
+
+  async getTransactionStats() {
+    return this.request('/transactions/admin/stats');
+  }
+
+  // -------------------- Packages --------------------
+
+  async getPackages() {
+    return this.request('/packages');
+  }
+
+  async getPackage(id: string) {
+    return this.request(`/packages/${id}`);
+  }
+
+  async createPackage(data: any) {
+    return this.request('/packages', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async updatePackage(id: string, data: any) {
+    return this.request(`/packages/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async deletePackage(id: string) {
+    return this.request(`/packages/${id}`, { method: 'DELETE' });
+  }
+
+  async getAdminPackages() {
+    return this.request('/packages/admin/list');
+  }
 }
 
 export const api = new ApiClient();
