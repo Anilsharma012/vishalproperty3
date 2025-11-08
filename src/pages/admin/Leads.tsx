@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { MessageSquare, Phone, Mail, Plus, Eye, Edit2, Calendar, Trash2 } from "lucide-react";
+import { MessageSquare, Phone, Mail, Eye, Edit2, Trash2 } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -113,60 +113,19 @@ const Leads = () => {
     <AdminLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-3xl font-bold">Leads & CRM</h1>
-            <p className="text-muted-foreground mt-1">Manage customer inquiries and track conversions</p>
-          </div>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button>+ Add Lead</Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-md">
-              <DialogHeader>
-                <DialogTitle>Add New Lead</DialogTitle>
-                <DialogDescription>Create a new customer inquiry</DialogDescription>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div>
-                  <Label>Name *</Label>
-                  <Input placeholder="Full name" />
-                </div>
-                <div>
-                  <Label>Phone *</Label>
-                  <Input placeholder="10-digit number" />
-                </div>
-                <div>
-                  <Label>Email</Label>
-                  <Input type="email" placeholder="email@example.com" />
-                </div>
-                <div>
-                  <Label>Requirement *</Label>
-                  <Select>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="buy">Buy</SelectItem>
-                      <SelectItem value="rent">Rent</SelectItem>
-                      <SelectItem value="pg">PG</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <Button className="w-full">Add Lead</Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+        <div>
+          <h1 className="text-3xl font-bold">Enquiries & Leads</h1>
+          <p className="text-muted-foreground mt-1">Manage customer inquiries from properties and contact forms</p>
         </div>
 
         {/* Stats */}
         <div className="grid md:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">Total Leads</CardTitle>
+              <CardTitle className="text-sm">Total Enquiries</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold">{leads.length}</div>
+              <div className="text-3xl font-bold">{enquiries.length}</div>
             </CardContent>
           </Card>
           <Card>
@@ -174,23 +133,29 @@ const Leads = () => {
               <CardTitle className="text-sm">New</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-blue-600">{leads.filter(l => l.status === "new").length}</div>
+              <div className="text-3xl font-bold text-blue-600">
+                {enquiries.filter(e => e.status === "new").length}
+              </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">Qualified</CardTitle>
+              <CardTitle className="text-sm">Reviewed</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-green-600">{leads.filter(l => l.status === "qualified").length}</div>
+              <div className="text-3xl font-bold text-purple-600">
+                {enquiries.filter(e => e.status === "reviewed").length}
+              </div>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">Won</CardTitle>
+              <CardTitle className="text-sm">Closed</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-emerald-600">{leads.filter(l => l.status === "won").length}</div>
+              <div className="text-3xl font-bold text-green-600">
+                {enquiries.filter(e => e.status === "closed").length}
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -198,7 +163,7 @@ const Leads = () => {
         {/* Filters */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Filters</CardTitle>
+            <CardTitle className="text-lg">Filters & Search</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid md:grid-cols-2 gap-4">
@@ -211,18 +176,16 @@ const Leads = () => {
                 />
               </div>
               <div>
-                <Label className="text-sm mb-2 block">Source</Label>
-                <Select value={filterSource} onValueChange={setFilterSource}>
+                <Label className="text-sm mb-2 block">Status</Label>
+                <Select value={filterStatus} onValueChange={setFilterStatus}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Sources</SelectItem>
-                    <SelectItem value="Website">Website</SelectItem>
-                    <SelectItem value="WhatsApp">WhatsApp</SelectItem>
-                    <SelectItem value="Google Ads">Google Ads</SelectItem>
-                    <SelectItem value="Referral">Referral</SelectItem>
-                    <SelectItem value="Walk-in">Walk-in</SelectItem>
+                    <SelectItem value="all">All Status</SelectItem>
+                    <SelectItem value="new">New</SelectItem>
+                    <SelectItem value="reviewed">Reviewed</SelectItem>
+                    <SelectItem value="closed">Closed</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -230,198 +193,191 @@ const Leads = () => {
           </CardContent>
         </Card>
 
-        {/* View Toggle */}
-        <Tabs defaultValue="table" value={viewMode} onValueChange={setViewMode}>
-          <TabsList>
-            <TabsTrigger value="table">Table View</TabsTrigger>
-            <TabsTrigger value="kanban">Kanban View</TabsTrigger>
-          </TabsList>
-
-          {/* Table View */}
-          <TabsContent value="table" className="mt-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>All Leads ({filteredLeads.length})</CardTitle>
-              </CardHeader>
-              <CardContent>
+        {/* Enquiries Table */}
+        {loading ? (
+          <Card>
+            <CardContent className="pt-6">
+              <p className="text-center">Loading enquiries...</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>All Enquiries</CardTitle>
+              <CardDescription>
+                Total: {filteredEnquiries.length} enquiries
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {filteredEnquiries.length === 0 ? (
+                <p className="text-center text-gray-500 py-8">No enquiries found</p>
+              ) : (
                 <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow>
                         <TableHead>Name</TableHead>
                         <TableHead>Contact</TableHead>
-                        <TableHead>Requirement</TableHead>
-                        <TableHead>Budget</TableHead>
-                        <TableHead>Source</TableHead>
+                        <TableHead>Message</TableHead>
+                        <TableHead>Property</TableHead>
                         <TableHead>Status</TableHead>
-                        <TableHead>Agent</TableHead>
+                        <TableHead>Date</TableHead>
                         <TableHead>Actions</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredLeads.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
-                            No leads found
-                          </TableCell>
-                        </TableRow>
-                      ) : (
-                        filteredLeads.map((lead) => (
-                          <TableRow key={lead.id}>
-                            <TableCell className="font-medium">{lead.name}</TableCell>
-                            <TableCell className="text-sm">
-                              <div className="flex flex-col gap-1">
-                                <a href={`tel:${lead.phone}`} className="text-blue-600 hover:underline">
-                                  {lead.phone}
+                      {filteredEnquiries.map((enquiry) => (
+                        <TableRow key={enquiry._id}>
+                          <TableCell className="font-medium">{enquiry.name}</TableCell>
+                          <TableCell className="text-sm">
+                            <div className="flex flex-col gap-1">
+                              <a href={`tel:${enquiry.phone}`} className="text-blue-600 hover:underline">
+                                {enquiry.phone}
+                              </a>
+                              {enquiry.email && (
+                                <a href={`mailto:${enquiry.email}`} className="text-blue-600 hover:underline text-xs">
+                                  {enquiry.email}
                                 </a>
-                                {lead.email && (
-                                  <a href={`mailto:${lead.email}`} className="text-blue-600 hover:underline text-xs">
-                                    {lead.email}
-                                  </a>
-                                )}
-                              </div>
-                            </TableCell>
-                            <TableCell className="capitalize">{lead.requirement}</TableCell>
-                            <TableCell className="text-sm">
-                              ₹{(lead.budget.min / 100000).toFixed(0)}L - ₹{(lead.budget.max / 100000).toFixed(0)}L
-                            </TableCell>
-                            <TableCell>
-                              <Badge className={getSourceColor(lead.source)}>
-                                {lead.source}
-                              </Badge>
-                            </TableCell>
-                            <TableCell>
-                              <Badge className={getStatusColor(lead.status)}>
-                                {lead.status}
-                              </Badge>
-                            </TableCell>
-                            <TableCell className="text-sm">
-                              {lead.assignedAgent ? (
-                                sampleAgents.find(a => a.id === lead.assignedAgent)?.name || "Unassigned"
-                              ) : (
-                                <span className="text-muted-foreground">Unassigned</span>
                               )}
-                            </TableCell>
-                            <TableCell>
-                              <div className="flex gap-2">
-                                <Dialog open={openDetail && selectedLead?.id === lead.id} onOpenChange={setOpenDetail}>
-                                  <DialogTrigger asChild>
-                                    <Button
-                                      variant="ghost"
-                                      size="sm"
-                                      onClick={() => setSelectedLead(lead)}
-                                    >
-                                      <Eye className="h-4 w-4" />
-                                    </Button>
-                                  </DialogTrigger>
-                                  <DialogContent className="max-w-md">
-                                    <DialogHeader>
-                                      <DialogTitle>Lead Details</DialogTitle>
-                                    </DialogHeader>
-                                    {selectedLead && (
-                                      <div className="space-y-4">
+                            </div>
+                          </TableCell>
+                          <TableCell className="text-sm max-w-xs truncate">{enquiry.message}</TableCell>
+                          <TableCell className="text-sm">
+                            {enquiry.propertyId ? enquiry.propertyId.title : "General"}
+                          </TableCell>
+                          <TableCell>
+                            <Badge className={getStatusColor(enquiry.status)}>
+                              {enquiry.status}
+                            </Badge>
+                          </TableCell>
+                          <TableCell className="text-sm text-muted-foreground">
+                            {new Date(enquiry.createdAt).toLocaleDateString()}
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex gap-2">
+                              <Dialog open={openDetail && selectedEnquiry?._id === enquiry._id} onOpenChange={setOpenDetail}>
+                                <DialogTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setSelectedEnquiry(enquiry)}
+                                  >
+                                    <Eye className="h-4 w-4" />
+                                  </Button>
+                                </DialogTrigger>
+                                <DialogContent className="max-w-md">
+                                  <DialogHeader>
+                                    <DialogTitle>Enquiry Details</DialogTitle>
+                                  </DialogHeader>
+                                  {selectedEnquiry && (
+                                    <div className="space-y-4">
+                                      <div>
+                                        <Label className="text-muted-foreground">Name</Label>
+                                        <p className="font-medium">{selectedEnquiry.name}</p>
+                                      </div>
+                                      <div className="grid grid-cols-2 gap-4">
                                         <div>
-                                          <Label className="text-muted-foreground">Name</Label>
-                                          <p className="font-medium">{selectedLead.name}</p>
-                                        </div>
-                                        <div className="grid grid-cols-2 gap-4">
-                                          <div>
-                                            <Label className="text-muted-foreground">Phone</Label>
-                                            <a href={`https://wa.me/91${selectedLead.phone.slice(-10)}`} target="_blank" rel="noopener noreferrer">
-                                              <Button variant="outline" size="sm" className="w-full gap-2">
-                                                <MessageSquare className="h-4 w-4" />
-                                                WhatsApp
-                                              </Button>
-                                            </a>
-                                          </div>
-                                          <div>
-                                            <Label className="text-muted-foreground">Email</Label>
-                                            <a href={`mailto:${selectedLead.email}`}>
-                                              <Button variant="outline" size="sm" className="w-full gap-2">
-                                                <Mail className="h-4 w-4" />
-                                                Email
-                                              </Button>
-                                            </a>
-                                          </div>
-                                        </div>
-                                        <div>
-                                          <Label className="text-muted-foreground">Requirement</Label>
-                                          <p className="font-medium capitalize">{selectedLead.requirement}</p>
-                                        </div>
-                                        <div>
-                                          <Label className="text-muted-foreground">Budget</Label>
-                                          <p className="font-medium">₹{(selectedLead.budget.min / 100000).toFixed(0)}L - ₹{(selectedLead.budget.max / 100000).toFixed(0)}L</p>
+                                          <Label className="text-muted-foreground">Phone</Label>
+                                          <a href={`https://wa.me/91${selectedEnquiry.phone.slice(-10)}`} target="_blank" rel="noopener noreferrer">
+                                            <Button variant="outline" size="sm" className="w-full gap-2">
+                                              <MessageSquare className="h-4 w-4" />
+                                              WhatsApp
+                                            </Button>
+                                          </a>
                                         </div>
                                         <div>
-                                          <Label className="text-muted-foreground">Notes</Label>
-                                          <p className="text-sm">{selectedLead.notes}</p>
-                                        </div>
-                                        <div className="flex gap-2">
-                                          <Button variant="outline" className="flex-1">
-                                            <Calendar className="h-4 w-4 mr-2" />
-                                            Schedule Visit
-                                          </Button>
-                                          <Button variant="outline" className="flex-1">
-                                            <Phone className="h-4 w-4 mr-2" />
-                                            Call Log
-                                          </Button>
+                                          <Label className="text-muted-foreground">Email</Label>
+                                          <a href={`mailto:${selectedEnquiry.email}`}>
+                                            <Button variant="outline" size="sm" className="w-full gap-2">
+                                              <Mail className="h-4 w-4" />
+                                              Email
+                                            </Button>
+                                          </a>
                                         </div>
                                       </div>
-                                    )}
-                                  </DialogContent>
-                                </Dialog>
-                                <Button variant="ghost" size="sm">
+                                      <div>
+                                        <Label className="text-muted-foreground">Message</Label>
+                                        <p className="text-sm bg-muted p-2 rounded">{selectedEnquiry.message}</p>
+                                      </div>
+                                      {selectedEnquiry.propertyId && (
+                                        <div>
+                                          <Label className="text-muted-foreground">Related Property</Label>
+                                          <p className="text-sm font-medium">{selectedEnquiry.propertyId.title}</p>
+                                        </div>
+                                      )}
+                                      <div>
+                                        <Label className="text-muted-foreground">Date</Label>
+                                        <p className="text-sm">{new Date(selectedEnquiry.createdAt).toLocaleString()}</p>
+                                      </div>
+                                      <div className="flex gap-2 pt-2 flex-wrap">
+                                        {selectedEnquiry.status !== "reviewed" && (
+                                          <Button
+                                            variant="outline"
+                                            size="sm"
+                                            onClick={() => {
+                                              handleStatusChange(selectedEnquiry._id, "reviewed");
+                                              setOpenDetail(false);
+                                            }}
+                                          >
+                                            Mark Reviewed
+                                          </Button>
+                                        )}
+                                        {selectedEnquiry.status !== "closed" && (
+                                          <Button
+                                            size="sm"
+                                            onClick={() => {
+                                              handleStatusChange(selectedEnquiry._id, "closed");
+                                              setOpenDetail(false);
+                                            }}
+                                          >
+                                            Close
+                                          </Button>
+                                        )}
+                                        <Button
+                                          variant="destructive"
+                                          size="sm"
+                                          onClick={() => {
+                                            handleDeleteEnquiry(selectedEnquiry._id);
+                                            setOpenDetail(false);
+                                          }}
+                                        >
+                                          Delete
+                                        </Button>
+                                      </div>
+                                    </div>
+                                  )}
+                                </DialogContent>
+                              </Dialog>
+
+                              {enquiry.status === "new" && (
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => handleStatusChange(enquiry._id, "reviewed")}
+                                  title="Mark as reviewed"
+                                >
                                   <Edit2 className="h-4 w-4" />
                                 </Button>
-                              </div>
-                            </TableCell>
-                          </TableRow>
-                        ))
-                      )}
+                              )}
+
+                              <Button
+                                size="sm"
+                                variant="destructive"
+                                onClick={() => handleDeleteEnquiry(enquiry._id)}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
                     </TableBody>
                   </Table>
                 </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* Kanban View */}
-          <TabsContent value="kanban" className="mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {statuses.map((status) => {
-                const statusLeads = filteredLeads.filter(l => l.status === status);
-                return (
-                  <Card key={status} className="bg-muted/50">
-                    <CardHeader className="pb-3">
-                      <CardTitle className="text-sm">
-                        {status.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} ({statusLeads.length})
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-2">
-                      {statusLeads.map((lead) => (
-                        <div key={lead.id} className="bg-white p-3 rounded-lg border border-gray-200 hover:shadow-md cursor-pointer">
-                          <p className="font-medium text-sm">{lead.name}</p>
-                          <p className="text-xs text-muted-foreground mt-1">{lead.phone}</p>
-                          <div className="flex gap-1 mt-2 flex-wrap">
-                            <Badge className="text-xs" variant="secondary">
-                              {lead.requirement}
-                            </Badge>
-                            <Badge className={`text-xs ${getSourceColor(lead.source)}`}>
-                              {lead.source}
-                            </Badge>
-                          </div>
-                        </div>
-                      ))}
-                      {statusLeads.length === 0 && (
-                        <p className="text-center text-muted-foreground text-sm py-8">No leads</p>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </TabsContent>
-        </Tabs>
+              )}
+            </CardContent>
+          </Card>
+        )}
       </div>
     </AdminLayout>
   );
