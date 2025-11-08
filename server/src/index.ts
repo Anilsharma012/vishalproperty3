@@ -46,6 +46,8 @@ app.use('/api/properties', propertyRoutes);
 app.use('/api/enquiries', enquiryRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/pages', pageRoutes);
+app.use('/api/transactions', transactionRoutes);
+app.use('/api/packages', packageRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
