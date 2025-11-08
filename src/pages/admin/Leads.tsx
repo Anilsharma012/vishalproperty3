@@ -92,36 +92,21 @@ const Leads = () => {
     }
   };
 
-  const filteredLeads = leads.filter(lead => {
-    const matchSource = filterSource === "all" || lead.source === filterSource;
-    const matchSearch = lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                       lead.phone.includes(searchTerm) ||
-                       lead.email.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchSource && matchSearch;
+  const filteredEnquiries = enquiries.filter(enquiry => {
+    const matchStatus = filterStatus === "all" || enquiry.status === filterStatus;
+    const matchSearch = enquiry.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                       enquiry.phone.includes(searchTerm) ||
+                       enquiry.email.toLowerCase().includes(searchTerm.toLowerCase());
+    return matchStatus && matchSearch;
   });
 
   const getStatusColor = (status: string) => {
     const colors: Record<string, string> = {
       new: "bg-blue-100 text-blue-800",
-      contacted: "bg-purple-100 text-purple-800",
-      qualified: "bg-green-100 text-green-800",
-      "site-visit": "bg-yellow-100 text-yellow-800",
-      offer: "bg-orange-100 text-orange-800",
-      won: "bg-emerald-100 text-emerald-800",
-      lost: "bg-red-100 text-red-800",
+      reviewed: "bg-purple-100 text-purple-800",
+      closed: "bg-green-100 text-green-800",
     };
     return colors[status] || "bg-gray-100 text-gray-800";
-  };
-
-  const getSourceColor = (source: string) => {
-    const colors: Record<string, string> = {
-      Website: "bg-blue-100 text-blue-800",
-      WhatsApp: "bg-green-100 text-green-800",
-      "Google Ads": "bg-yellow-100 text-yellow-800",
-      Referral: "bg-purple-100 text-purple-800",
-      "Walk-in": "bg-pink-100 text-pink-800",
-    };
-    return colors[source] || "bg-gray-100 text-gray-800";
   };
 
   return (
