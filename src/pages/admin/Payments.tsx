@@ -54,13 +54,29 @@ const Payments = () => {
   const [openDetail, setOpenDetail] = useState(false);
 
   useEffect(() => {
-    // TODO: Load transactions from API
-    // For now, we'll show empty state
-    setLoading(false);
-  }, []);
+    fetchTransactions();
+  }, [filterStatus]);
+
+  const fetchTransactions = async () => {
+    setLoading(true);
+    try {
+      const response = await api.getTransactions(filterStatus !== 'all' ? filterStatus : undefined);
+      setTransactions(response.data || []);
+    } catch (error: any) {
+      toast.error(error.message || "Failed to fetch transactions");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleStatusUpdate = async (transactionId: string, status: string) => {
-    toast.info("Payment status update functionality coming soon");
+    try {
+      await api.updateTransactionStatus(transactionId, status);
+      toast.success("Payment status updated successfully");
+      fetchTransactions();
+    } catch (error: any) {
+      toast.error(error.message || "Failed to update transaction");
+    }
   };
 
   const filteredTransactions = transactions.filter((t) => {
