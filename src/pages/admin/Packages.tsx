@@ -132,9 +132,13 @@ const Packages = () => {
 
   const handleDelete = async (id: string) => {
     if (confirm("Are you sure you want to delete this package?")) {
-      setPackages(packages.filter(p => p._id !== id));
-      // TODO: Call API to delete from backend
-      toast.success("Package deleted successfully");
+      try {
+        await api.deletePackage(id);
+        toast.success("Package deleted successfully");
+        fetchPackages();
+      } catch (error: any) {
+        toast.error(error.message || "Failed to delete package");
+      }
     }
   };
 
