@@ -5,6 +5,10 @@ import Properties from "./Properties";
 import Leads from "./Leads";
 import Settings from "./Settings";
 import Login from "./Login";
+import Users from "./Users";
+import Pages from "./Pages";
+import Payments from "./Payments";
+import Packages from "./Packages";
 
 const AdminIndex = () => {
   const { isAdmin, loading } = useAuth();
