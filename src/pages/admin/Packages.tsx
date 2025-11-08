@@ -92,29 +92,26 @@ const Packages = () => {
         .map(f => f.trim())
         .filter(f => f.length > 0);
 
-      const newPackage: Package = {
-        _id: editingId || Date.now().toString(),
+      const data = {
         name: formData.name,
         price: parseFloat(formData.price),
         durationDays: parseInt(formData.durationDays),
         features,
         isPremium: formData.isPremium,
         isActive: formData.isActive,
-        createdAt: editingId ? packages.find(p => p._id === editingId)?.createdAt || new Date().toISOString() : new Date().toISOString(),
       };
 
       if (editingId) {
-        setPackages(packages.map(p => p._id === editingId ? newPackage : p));
+        await api.updatePackage(editingId, data);
         toast.success("Package updated successfully");
       } else {
-        setPackages([...packages, newPackage]);
+        await api.createPackage(data);
         toast.success("Package created successfully");
       }
 
-      // TODO: Call API to save to backend
-
       setOpenForm(false);
       resetForm();
+      fetchPackages();
     } catch (error: any) {
       toast.error(error.message || "Failed to save package");
     }
