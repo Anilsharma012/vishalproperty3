@@ -24,6 +24,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { api } from "@/services/api";
 import { toast } from "sonner";
 
 interface Package {
