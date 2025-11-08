@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import Dashboard from "./Dashboard";
 import Properties from "./Properties";
+import PropertyReview from "./PropertyReview";
 import Leads from "./Leads";
 import Settings from "./Settings";
 import Login from "./Login";
